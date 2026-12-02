@@ -82,12 +82,67 @@ h2 { font-size: 34px; }
 .section-head, .hero-actions, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hero { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 24px; align-items: end; min-height: 280px; position: relative; }
 .hero-lamp {
+  position: relative;
   justify-self: end;
-  width: 220px;
-  height: 220px;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+}
+.lamp-core {
+  position: absolute;
+  inset: 24%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(230, 161, 90, 0.55), rgba(230, 161, 90, 0.05) 62%, transparent 70%);
-  filter: blur(2px);
+  background: radial-gradient(circle, rgba(255, 226, 186, 0.92) 0%, rgba(230, 161, 90, 0.5) 36%, rgba(150, 110, 190, 0.12) 64%, transparent 74%);
+  filter: blur(1px);
+  animation: lamp-breathe 8s ease-in-out infinite;
+}
+.lamp-halo {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent 0 12%, rgba(230, 161, 90, 0.8) 24%, transparent 40%, rgba(176, 140, 220, 0.62) 54%, transparent 70%, rgba(170, 206, 230, 0.7) 82%, transparent 94%);
+  mask: radial-gradient(circle, transparent 60%, #000 66%, #000 71%, transparent 78%);
+  animation: halo-turn 22s linear infinite;
+}
+.lamp-halo-outer {
+  inset: -8%;
+  opacity: 0.72;
+  animation-duration: 36s;
+  animation-direction: reverse;
+  mask: radial-gradient(circle, transparent 70%, #000 75%, #000 79%, transparent 86%);
+}
+.mote {
+  --orbit: 88px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: #f6e2c4;
+  box-shadow: 0 0 10px 2px rgba(230, 161, 90, 0.85);
+  animation: mote-orbit 18s linear infinite;
+}
+.mote:nth-child(4) { --orbit: 74px; animation-duration: 13s; }
+.mote:nth-child(5) { --orbit: 102px; animation-duration: 21s; animation-direction: reverse; background: #d7e6f4; box-shadow: 0 0 10px 2px rgba(170, 200, 230, 0.8); }
+.mote:nth-child(6) { --orbit: 118px; animation-duration: 28s; animation-delay: -9s; width: 3px; height: 3px; }
+.mote:nth-child(7) { --orbit: 62px; animation-duration: 11s; animation-delay: -4s; background: #e6ccff; box-shadow: 0 0 10px 2px rgba(190, 150, 230, 0.75); }
+.mote:nth-child(8) { --orbit: 128px; animation-duration: 34s; animation-direction: reverse; animation-delay: -14s; }
+.mote:nth-child(9) { --orbit: 90px; animation-duration: 17s; animation-delay: -6s; width: 2px; height: 2px; }
+.mote:nth-child(10) { --orbit: 110px; animation-duration: 24s; animation-delay: -16s; background: #f4efe8; }
+@keyframes lamp-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.88; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes halo-turn { to { transform: rotate(1turn); } }
+@keyframes mote-orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit)); }
+  to { transform: rotate(1turn) translateX(var(--orbit)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp-core, .lamp-halo, .mote { animation: none; }
+  .mote { display: none; }
 }
 .wordmark { display: flex; flex-direction: column; line-height: 0.78; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; }
 .wordmark-soul { color: transparent; -webkit-text-stroke: 1.5px var(--text); }

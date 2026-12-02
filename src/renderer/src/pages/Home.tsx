@@ -25,7 +25,18 @@ export function Home({ onNavigate, toast }: { onNavigate: (view: View) => void; 
             <button className="button button-ghost" type="button" onClick={() => onNavigate('library')}>Open library</button>
           </div>
         </div>
-        <div className="hero-lamp" aria-hidden="true" />
+        <div className="hero-lamp" aria-hidden="true">
+          <span className="lamp-halo" />
+          <span className="lamp-halo lamp-halo-outer" />
+          <span className="lamp-core" />
+          <span className="mote" />
+          <span className="mote" />
+          <span className="mote" />
+          <span className="mote" />
+          <span className="mote" />
+          <span className="mote" />
+          <span className="mote" />
+        </div>
       </section>
       <section>
         <div className="section-head">
