@@ -1,0 +1,44 @@
+appId: com.soulspeak.player
+productName: Soul Speak
+copyright: Copyright © 2026 Soul Speak
+directories:
+  output: release
+  buildResources: build
+asar: true
+asarUnpack:
+  - "**/ffmpeg-static/**"
+  - "**/ffprobe-static/**"
+npmRebuild: false
+publish: null
+mac:
+  category: public.app-category.music
+  icon: build/icon.icns
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  artifactName: SoulSpeak-${version}-mac-${arch}.${ext}
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: SoulSpeak-Setup-${version}-x64.${ext}
+extraResources:
+  - from: build/spotify
+    to: spotify
+    filter:
+      - "*.json"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Soul Speak
+  uninstallDisplayName: Soul Speak
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico

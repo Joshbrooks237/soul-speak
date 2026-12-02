@@ -1,0 +1,9 @@
+node_modules
+out
+out-tsc
+release
+dist
+.DS_Store
+*.log
+*.tsbuildinfo
+build/spotify/spotify-client.json
