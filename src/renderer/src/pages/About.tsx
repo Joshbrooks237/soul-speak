@@ -14,9 +14,10 @@ export function About() {
       <Wordmark size="md" />
       <p className="lede">A listening room made for Soul Speak.</p>
       <p>
-        Soul Speak is Jordan Brooks, an electronic artist from Los Angeles working in Dallas.
+        Soul Speak is Jordan Brooks, an electronic artist living in Los Angeles.
         The room takes its night colors from All Systems Flow: sodium light on a dark path, and a white geometric mark.
       </p>
+      <p>His hobbies include calculus, thermodynamics, beef jerky, and LOVE.</p>
       <p className="splash-love">Made with love.</p>
       <p className="quiet">Version {version}. Your files stay on this computer. Nothing in the library is uploaded.</p>
     </div>

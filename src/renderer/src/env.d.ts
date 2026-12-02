@@ -37,6 +37,7 @@ interface SoulSpeakApi {
   spotifyLogout: () => Promise<SpotifyStatus>
   spotifyApi: (request: SpotifyRequest) => Promise<unknown>
   spotifyToken: () => Promise<string | null>
+  copyText: (text: string) => void
 }
 
 declare global {

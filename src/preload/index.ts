@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer, webUtils } from 'electron'
+import { clipboard, contextBridge, ipcRenderer, webUtils } from 'electron'
 import { Channels } from '../shared/channels'
 import type {
   AudioHostReport,
@@ -53,7 +53,8 @@ const api = {
   spotifyLogin: (): Promise<SpotifyStatus> => ipcRenderer.invoke(Channels.spotifyLogin),
   spotifyLogout: (): Promise<SpotifyStatus> => ipcRenderer.invoke(Channels.spotifyLogout),
   spotifyApi: (request: SpotifyRequest): Promise<unknown> => ipcRenderer.invoke(Channels.spotifyApi, request),
-  spotifyToken: (): Promise<string | null> => ipcRenderer.invoke(Channels.spotifyToken)
+  spotifyToken: (): Promise<string | null> => ipcRenderer.invoke(Channels.spotifyToken),
+  copyText: (text: string): void => clipboard.writeText(text)
 }
 
 contextBridge.exposeInMainWorld('soulspeak', api)

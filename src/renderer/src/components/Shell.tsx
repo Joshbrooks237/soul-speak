@@ -6,12 +6,17 @@ import { Library } from '../pages/Library'
 import { Playlists } from '../pages/Playlists'
 import { Spotify } from '../pages/Spotify'
 import { useLibrary } from '../state/LibraryContext'
+import { usePlayer } from '../state/PlayerContext'
+import { useSpotify } from '../state/SpotifyContext'
 import { PlayerBar } from './PlayerBar'
 import type { View } from '../view'
 import { Sidebar } from './Sidebar'
 
 export function Shell({ view, onNavigate }: { view: View; onNavigate: (view: View) => void }) {
   const library = useLibrary()
+  const player = usePlayer()
+  const spotify = useSpotify()
+  const signalUp = player.signalOpen && Boolean(player.current) && !(player.transport === 'spotify' && spotify.now)
   const [toasts, setToasts] = useState<Array<{ id: string; text: string }>>([])
   const [dropActive, setDropActive] = useState(false)
   const depth = useRef(0)
@@ -62,7 +67,7 @@ export function Shell({ view, onNavigate }: { view: View; onNavigate: (view: Vie
       )}
       <div className="workspace">
         <Sidebar view={view} onChange={onNavigate} />
-        <main className="stage">
+        <main className={signalUp ? 'stage stage-signal' : 'stage'}>
           {view === 'home' && <Home onNavigate={onNavigate} toast={toast} />}
           {view === 'library' && <Library toast={toast} />}
           {view === 'spotify' && <Spotify />}

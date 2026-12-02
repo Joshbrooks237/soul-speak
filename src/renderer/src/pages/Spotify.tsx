@@ -18,6 +18,7 @@ export function Spotify() {
   const [tracks, setTracks] = useState<SpotifyTrack[]>([])
   const [playlists, setPlaylists] = useState<SpotifyPlaylist[]>([])
   const [deviceId, setDeviceId] = useState('')
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => setClientId(spotify.status.clientId), [spotify.status.clientId])
 
@@ -44,7 +45,17 @@ export function Spotify() {
     return () => { cancel = true }
   }, [spotify.status.connected])
 
-  const configured = Boolean(spotify.status.clientId)
+  const copyRedirect = (): void => {
+    window.soulspeak.copyText(REDIRECT)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1600)
+  }
+  const connect = (event: { preventDefault: () => void }): void => {
+    event.preventDefault()
+    const id = clientId.trim()
+    if (!id) return
+    void spotify.setClientId(id).then(() => spotify.login())
+  }
   const play = (uri?: string): void => {
     if (!uri) return
     void spotify.playUris([uri], deviceId || undefined).then((started) => {
@@ -68,34 +79,29 @@ export function Spotify() {
       <p className="lede">Another source, when you want it. Music on this computer plays whether Spotify is connected or not.</p>
       {!spotify.status.connected && (
         <section className="interface-card">
-          <h2>{configured ? 'Connect Spotify' : 'Spotify is optional'}</h2>
-          {configured ? (
-            <>
-              <p>Connect opens Spotify’s own page in your browser. Sign in there, approve access, and Soul Speak continues when you come back. Your password stays with Spotify.</p>
-              <button className="button" type="button" disabled={spotify.busy} onClick={() => void spotify.login()}>
-                {spotify.busy ? 'Waiting for Spotify' : 'Connect Spotify'}
-              </button>
-            </>
-          ) : (
-            <p>This copy does not have Spotify set up yet. Import and play files from this computer either way.</p>
-          )}
-          <details className="setup-note">
-            <summary>{configured ? 'Change the Spotify app for this copy' : 'One-time setup for the person preparing this copy'}</summary>
-            <p className="quiet">The listener does not create a developer account and does not type a Spotify password here. A Client ID still has to come from the Spotify developer dashboard. That step cannot be automated.</p>
-            <ol className="setup-list">
-              <li>Create one app in the Spotify dashboard. The owner account needs Spotify Premium, or a new Development Mode app will not answer.</li>
-              <li>Add this redirect URI exactly: <code>{REDIRECT}</code></li>
-              <li>Add the listener’s Spotify account to that app’s user allowlist. Development Mode allows a small number of users.</li>
-              <li>Save the Client ID below, or place it in <code>build/spotify/spotify-client.json</code> before packaging. Changing it does not require a new build. No client secret is stored.</li>
-            </ol>
-            <form className="toolbar" onSubmit={(event) => {
-              event.preventDefault()
-              void spotify.setClientId(clientId)
-            }}>
-              <input value={clientId} onChange={(event) => setClientId(event.target.value)} placeholder="Spotify Client ID" spellCheck={false} />
-              <button className="button button-ghost" type="submit" disabled={spotify.busy}>Save Client ID</button>
-            </form>
-          </details>
+          <h2>Hook up Spotify</h2>
+          <p>Music on this computer already plays. Hooking up Spotify is one dashboard app, then a normal sign-in. Your password stays in the browser.</p>
+          <ol className="setup-list">
+            <li>
+              <a className="text-link" href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">Open the Spotify dashboard</a>
+              {' '}and create an app. The account that owns the app needs Premium, or a new Development Mode app will not answer. Add the account you will listen with to that app’s user allowlist.
+            </li>
+            <li>
+              Add this redirect URI exactly.
+              <span className="redirect-row">
+                <code>{REDIRECT}</code>
+                <button className="button button-ghost" type="button" onClick={copyRedirect}>{copied ? 'Copied' : 'Copy'}</button>
+              </span>
+            </li>
+            <li>Paste the Client ID. There is no client secret.</li>
+          </ol>
+          <form className="toolbar" onSubmit={connect}>
+            <input value={clientId} onChange={(event) => setClientId(event.target.value)} placeholder="Spotify Client ID" spellCheck={false} autoCapitalize="off" autoCorrect="off" />
+            <button className="button" type="submit" disabled={spotify.busy || !clientId.trim()}>
+              {spotify.busy ? 'Waiting for Spotify' : 'Connect Spotify'}
+            </button>
+          </form>
+          <p className="quiet">Connect saves the Client ID on this computer, opens Spotify, and comes back here after you approve access.</p>
         </section>
       )}
       {spotify.status.connected && (
